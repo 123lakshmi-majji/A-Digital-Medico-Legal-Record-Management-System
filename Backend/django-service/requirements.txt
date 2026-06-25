@@ -1,0 +1,13 @@
+Django==4.2.7
+djangorestframework==3.14.0
+django-cors-headers==4.3.1
+psycopg2-binary>=2.9.10
+djangorestframework-simplejwt>=5.4.0
+Pillow>=10.2.0
+cryptography>=42.0.5
+numpy>=1.26.4
+opencv-python>=4.9.0.80
+setuptools>=70.0.0
+# Optional packages requiring Visual C++ compiler - install separately if needed:
+# face-recognition>=1.3.0
+# mediapipe>=0.10.11

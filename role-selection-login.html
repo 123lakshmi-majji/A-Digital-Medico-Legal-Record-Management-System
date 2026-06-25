@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Role Selection | Digital Medico-Legal Record Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --slate-950: #020617;
+      --slate-900: #172033;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #3f5168;
+      --slate-500: #56677d;
+      --gray-900: #1a2433;
+      --gray-600: #465668;
+      --gray-500: #697789;
+      --gray-200: #e5e7eb;
+      --gray-100: #f3f4f6;
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-solid: #ffffff;
+      --page: #f7fafc;
+      --shadow-sm: 0 8px 20px rgba(15, 23, 42, 0.075);
+      --shadow-md: 0 18px 34px rgba(15, 23, 42, 0.12);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--slate-900);
+      background:
+        radial-gradient(circle at top left, rgba(14, 165, 233, 0.12), transparent 34rem),
+        radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.1), transparent 32rem),
+        linear-gradient(135deg, #f8fafc 0%, #eef4f8 48%, #f7fafc 100%);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-header {
+      width: 100%;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-inner {
+      width: min(1200px, calc(100% - 40px));
+      margin: 0 auto;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 14px;
+      color: #0f3b63;
+      background: linear-gradient(145deg, #ffffff, #e8f1f8);
+      border: 1px solid rgba(15, 59, 99, 0.16);
+      box-shadow: 0 8px 18px rgba(15, 59, 99, 0.1);
+      font-size: 21px;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-copy h1 {
+      margin: 0;
+      color: var(--slate-900);
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .brand-copy p {
+      margin: 4px 0 0;
+      color: var(--slate-500);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .security-badges {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 34px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      background: rgba(248, 250, 252, 0.9);
+      color: var(--slate-700);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge i {
+      color: #0f766e;
+      font-size: 13px;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 44px 0 50px;
+    }
+
+    .selection-container {
+      width: min(1200px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .intro {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      text-align: center;
+    }
+
+    .intro .eyebrow {
+      margin: 0 0 10px;
+      color: #0369a1;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .intro h2 {
+      margin: 0;
+      color: var(--slate-900);
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .intro p {
+      margin: 14px auto 0;
+      max-width: 640px;
+      color: var(--slate-600);
+      font-size: 15.5px;
+      line-height: 1.62;
+      font-weight: 500;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      justify-items: center;
+      align-items: stretch;
+    }
+
+    .role-card {
+      --accent: #0f3b63;
+      --accent-2: #94a3b8;
+      --accent-soft: rgba(15, 59, 99, 0.1);
+      --card-bg: #f8fafc;
+      width: 100%;
+      min-width: 0;
+      max-width: 270px;
+      min-height: 242px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.28)),
+        var(--card-bg);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .role-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    .role-card:hover {
+      transform: translateY(-6px);
+      border-color: color-mix(in srgb, var(--accent) 58%, #ffffff);
+      box-shadow: var(--shadow-md);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.36)),
+        var(--card-bg);
+    }
+
+    .role-card:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow-md);
+    }
+
+    .role-icon {
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      border-radius: 15px;
+      color: var(--accent);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.72)),
+        linear-gradient(135deg, var(--accent-soft), rgba(255, 255, 255, 0));
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, #e5e7eb);
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.8);
+      font-size: 22px;
+    }
+
+    .role-card h3 {
+      margin: 0;
+      color: var(--gray-900);
+      font-size: 19px;
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .role-card p {
+      margin: 8px 0 12px;
+      color: var(--slate-500);
+      font-size: 13.5px;
+      line-height: 1.42;
+      font-weight: 500;
+    }
+
+    .role-meta {
+      margin-top: auto;
+      width: 100%;
+    }
+
+    .role-status {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      color: var(--gray-500);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .role-status::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent-2);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .access-button {
+      width: 100%;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid color-mix(in srgb, var(--accent) 84%, #ffffff);
+      border-radius: 12px;
+      background: var(--accent);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 12px 20px color-mix(in srgb, var(--accent) 24%, transparent);
+      transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .access-button:hover {
+      transform: translateY(-1px);
+      background: color-mix(in srgb, var(--accent) 88%, #111827);
+      box-shadow: 0 15px 26px color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+
+    .access-button:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      outline-offset: 4px;
+    }
+
+    .access-button:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 14px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+
+    .role-card.admin {
+      --accent: #123a63;
+      --accent-2: #94a3b8;
+      --accent-soft: rgba(18, 58, 99, 0.12);
+      --card-bg: #eef3f8;
+    }
+
+    .role-card.doctor {
+      --accent: #0369a1;
+      --accent-2: #06b6d4;
+      --accent-soft: rgba(3, 105, 161, 0.12);
+      --card-bg: #eaf7fb;
+    }
+
+    .role-card.patient {
+      --accent: #047857;
+      --accent-2: #14b8a6;
+      --accent-soft: rgba(4, 120, 87, 0.12);
+      --card-bg: #edf9f4;
+    }
+
+    .role-card.legal {
+      --accent: #6d28d9;
+      --accent-2: #d4a017;
+      --accent-soft: rgba(109, 40, 217, 0.12);
+      --card-bg: #f4f0fb;
+    }
+
+    .page-footer {
+      width: min(1200px, calc(100% - 40px));
+      margin: 0 auto 24px;
+      display: flex;
+      justify-content: center;
+      color: var(--gray-500);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    @media (max-width: 1120px) {
+      .role-grid {
+        grid-template-columns: repeat(2, minmax(240px, 270px));
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .header-inner {
+        width: min(100% - 28px, 1200px);
+        min-height: auto;
+        padding: 14px 0;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .security-badges {
+        justify-content: flex-start;
+      }
+
+      main {
+        align-items: flex-start;
+        padding: 36px 0 44px;
+      }
+
+      .selection-container {
+        width: min(100% - 28px, 1200px);
+      }
+
+      .intro {
+        margin-bottom: 26px;
+        text-align: left;
+      }
+
+      .intro p {
+        font-size: 15px;
+      }
+
+      .role-grid {
+        grid-template-columns: minmax(0, 300px);
+        gap: 16px;
+      }
+
+      .role-card {
+        min-height: 238px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .role-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .role-card {
+        max-width: none;
+        padding: 22px;
+      }
+
+      .badge {
+        font-size: 11.5px;
+        padding-inline: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header" aria-label="System header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <i class="fa-solid fa-shield-heart"></i>
+          </div>
+          <div class="brand-copy">
+            <h1>Digital Medico-Legal Record Management System</h1>
+            <p>Secure role-based access portal</p>
+          </div>
+        </div>
+
+        <div class="security-badges" aria-label="Security features">
+          <span class="badge"><i class="fa-solid fa-lock"></i> Encrypted Access</span>
+          <span class="badge"><i class="fa-solid fa-user-shield"></i> Role Verified</span>
+          <span class="badge"><i class="fa-solid fa-file-signature"></i> Audit Ready</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="selection-container" aria-labelledby="role-selection-title">
+        <div class="intro">
+          <p class="eyebrow">Authorized Login</p>
+          <h2 id="role-selection-title">Select Your Access Role</h2>
+          <p>Choose the appropriate portal to continue to medico-legal records, case documentation, patient services, or statutory review workflows.</p>
+        </div>
+
+        <div class="role-grid">
+          <article class="role-card admin">
+            <div class="role-icon" aria-hidden="true">
+              <i class="fa-solid fa-user-tie"></i>
+            </div>
+            <h3>Administrator</h3>
+            <p>Manage users, departments, permissions, case setup, and compliance controls.</p>
+            <div class="role-meta">
+              <button class="access-button" type="button" data-role="Administrator">
+                Access Portal
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="role-card doctor">
+            <div class="role-icon" aria-hidden="true">
+              <i class="fa-solid fa-user-doctor"></i>
+            </div>
+            <h3>Doctor</h3>
+            <p>Access examinations, injury records, medical opinions, and case updates.</p>
+            <div class="role-meta">
+              <button class="access-button" type="button" data-role="Doctor">
+                Access Portal
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="role-card patient">
+            <div class="role-icon" aria-hidden="true">
+              <i class="fa-solid fa-hospital-user"></i>
+            </div>
+            <h3>Patient</h3>
+            <p>View case status, appointments, authorized records, and hospital messages.</p>
+            <div class="role-meta">
+              <button class="access-button" type="button" data-role="Patient">
+                Access Portal
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="role-card legal">
+            <div class="role-icon" aria-hidden="true">
+              <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+            <h3>Legal Authority</h3>
+            <p>Review records, evidence summaries, reports, and verified submissions.</p>
+            <div class="role-meta">
+              <button class="access-button" type="button" data-role="Legal Authority">
+                Access Portal
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      Authorized access only. All activity may be logged for medico-legal audit and compliance review.
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".access-button");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const role = button.dataset.role;
+        console.log(`Selected role: ${role}`);
+        alert(`${role} portal selected. Login flow can be connected here.`);
+      });
+    });
+  </script>
+</body>
+</html>
